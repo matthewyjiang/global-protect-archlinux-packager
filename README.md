@@ -39,6 +39,35 @@ This project does not build GlobalProtect from source; it repackages vendor bina
 makepkg -si
 ```
 
+## Post-install service setup
+
+The package installs service files, but it does not enable/start them automatically.
+
+1. Enable and start the system daemon:
+
+```bash
+sudo systemctl enable --now gpd.service
+```
+
+2. Enable and start the per-user agent:
+
+```bash
+systemctl --user enable --now gpa.service
+```
+
+3. (Optional) keep user service active after logout:
+
+```bash
+sudo loginctl enable-linger "$USER"
+```
+
+4. Verify both services:
+
+```bash
+systemctl status gpd.service
+systemctl --user status gpa.service
+```
+
 ## Notes
 
 - Keep only one `PanGPLinux-*.tgz` in this folder at a time.
